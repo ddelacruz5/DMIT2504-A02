@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../models/user.dart';
 import 'first_name_page.dart';
 import 'last_name_page.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  HomePage({super.key}) : user = User('Jane', 'Doe');
+
+  final User user;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +24,7 @@ class HomePage extends StatelessWidget {
             ElevatedButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => const FirstNamePage(),
+                  builder: (context) => FirstNamePage(user : user),
                 ),
               ),
               child: const Text('First Name Page'),
@@ -32,7 +35,7 @@ class HomePage extends StatelessWidget {
             ElevatedButton(
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => const LastNamePage(),
+                  builder: (context) => LastNamePage(user: user),
                 ),
               ),
               child: const Text('Last Name Page'),
